@@ -1,0 +1,212 @@
+/* =========================================================
+   La Gazette de Clover — css_gazette.css
+   Style "vieux journal", commun aux 3 pages :
+   gazette.html, article2.html, articles.html
+   (articles.html : suite de <p>date</p> + <img> à l'infini)
+   Structure : body#acuille > header + main > section#gazette
+   ========================================================= */
+
+@import url("https://fonts.googleapis.com/css2?family=Ultra&family=Playfair+Display:wght@700;900&family=Libre+Baskerville:wght@700&display=swap");
+
+:root {
+  --papier: #ebe1d0;
+  --papier-fonce: #d9c9ae;
+  --encre: #3a2f2f;
+  --encre-douce: #5a4a46;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Fond derrière la feuille */
+html {
+  background-color: var(--papier-fonce);
+  background-image:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.35  0 0 0 0 0.27  0 0 0 0 0.18  0 0 0 0.09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* La feuille de journal */
+body {
+  max-width: 1000px;
+  margin: 1.5rem auto 3rem;
+  padding: 1.5rem clamp(1rem, 4vw, 3rem) 2.5rem;
+  color: var(--encre);
+  font-family: Georgia, "Times New Roman", serif;
+  background-color: var(--papier);
+  background-image:
+    radial-gradient(ellipse at 50% 40%, rgba(255, 255, 255, 0.35), transparent 70%),
+    radial-gradient(ellipse at center, transparent 55%, rgba(120, 90, 50, 0.28) 100%),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.35  0 0 0 0 0.27  0 0 0 0 0.18  0 0 0 0.10 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  box-shadow: 0 10px 40px rgba(50, 30, 10, 0.35);
+}
+
+/* ---------- En-tête : filets doubles haut et bas ---------- */
+header {
+  position: relative;
+  padding: 1.6rem 0 1.4rem;
+  border-top: 5px solid var(--encre);
+  border-bottom: 5px solid var(--encre);
+}
+
+header::before,
+header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--encre);
+}
+
+header::before {
+  top: 4px;
+}
+
+header::after {
+  bottom: 4px;
+}
+
+/* Titre du journal */
+.site-name {
+  margin: 0 0 1rem;
+  text-align: center;
+  font-family: "Ultra", "Rockwell Extra Bold", Georgia, serif;
+  font-size: clamp(2.2rem, 8vw, 5rem);
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  text-shadow: 3px 3px 0 var(--papier-fonce), 4px 4px 0 var(--encre-douce);
+}
+
+/* ---------- Navigation ---------- */
+nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.4rem 1.2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: "Libre Baskerville", Georgia, serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* petite étoile entre les liens, comme dans le bandeau de ton image */
+nav li + li::before {
+  content: "✱";
+  margin-right: 1.2rem;
+  font-size: 1.1rem;
+}
+
+nav a {
+  color: var(--encre);
+  text-decoration: none;
+  padding-bottom: 2px;
+  border-bottom: 2px solid transparent;
+}
+
+nav a:hover,
+nav a:focus-visible {
+  border-bottom-color: var(--encre);
+}
+
+a:focus-visible {
+  outline: 3px solid var(--encre);
+  outline-offset: 3px;
+}
+
+/* ---------- Contenu ---------- */
+main {
+  padding-top: 1.5rem;
+}
+
+h2 {
+  margin: 0 0 1.5rem;
+  padding: 0.6rem 0;
+  text-align: center;
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 700;
+  font-size: clamp(1.5rem, 4.5vw, 2.6rem);
+  line-height: 1.1;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  border-top: 2px solid var(--encre);
+  border-bottom: 2px solid var(--encre);
+}
+
+/* La gazette (image) posée comme un journal sur la table */
+#gazette img {
+  display: block;
+  width: 100%;
+  max-width: 800px;
+  height: auto;
+  margin: 0 auto;
+  border: 1px solid var(--encre);
+  box-shadow: 4px 6px 0 rgba(58, 47, 47, 0.3);
+}
+
+/* ---------- Liste d'articles (page "Tous les articles") ----------
+   Le schéma attendu dans #gazette est une suite de :
+     <p>date de l'article</p>
+     <img ...>
+   Chaque nouveau couple <p> + <img> sera mis en forme automatiquement. */
+
+/* La date : un "filet de date" de chaque côté, comme dans un vrai journal */
+#gazette p {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  max-width: 800px;
+  margin: 3rem auto 1rem;
+  font-family: "Libre Baskerville", Georgia, serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+#gazette p::before,
+#gazette p::after {
+  content: "";
+  flex: 1;
+  height: 3px;
+  border-top: 2px solid var(--encre);
+  border-bottom: 1px solid var(--encre);
+}
+
+/* Pas d'espace en trop juste sous le titre de la page */
+#gazette h2 + p {
+  margin-top: 0;
+}
+
+/* Deux images collées (sans date entre elles) restent espacées */
+#gazette img + img {
+  margin-top: 2.5rem;
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 600px) {
+  html {
+    background: var(--papier);
+  }
+
+  body {
+    margin: 0;
+    box-shadow: none;
+  }
+
+  nav li + li::before {
+    display: none;
+  }
+
+  #gazette p {
+    font-size: 0.75rem;
+    gap: 0.6rem;
+  }
+}
