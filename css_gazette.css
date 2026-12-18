@@ -1,9 +1,9 @@
 /* =========================================================
    La Gazette de Clover — css_gazette.css
-   Style "vieux journal", commun aux 3 pages :
-   gazette.html, article2.html, articles.html
+   Style "vieux journal", commun aux 4 pages :
+   gazette.html, article2.html, articles.html, presentation.html
    (articles.html : suite de <p>date</p> + <img> à l'infini)
-   Structure : body#acuille > header + main > section#gazette
+   Structure : body > header + main > section(s) + footer
    ========================================================= */
 
 @import url("https://fonts.googleapis.com/css2?family=Ultra&family=Playfair+Display:wght@700;900&family=Libre+Baskerville:wght@700&display=swap");
@@ -82,20 +82,22 @@ header::after {
 }
 
 /* ---------- Navigation : de vrais boutons ---------- */
+/* 4 liens : grille 2 x 2, boutons de même largeur (pas de retour à la ligne bancal) */
 nav ul {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 0.8rem 1rem;
-  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 1.6rem;
+  max-width: 700px;
+  margin: 0 auto;
   padding: 0;
   list-style: none;
 }
 
 nav a {
-  display: inline-block;
+  display: block;
   padding: 0.6rem 1.3rem;
+  line-height: 1.3;
+  text-align: center;
   color: var(--encre);
   font-family: "Libre Baskerville", Georgia, serif;
   font-weight: 700;
@@ -153,6 +155,8 @@ main {
   padding-top: 1.5rem;
 }
 
+/* Tous les titres de page (h1 et h2) ont le même style */
+h1,
 h2 {
   margin: 0 0 1.5rem;
   padding: 0.6rem 0;
@@ -208,6 +212,7 @@ h2 {
 }
 
 /* Pas d'espace en trop juste sous le titre de la page */
+#gazette h1 + p,
 #gazette h2 + p {
   margin-top: 0;
 }
@@ -215,6 +220,119 @@ h2 {
 /* Deux images collées (sans date entre elles) restent espacées */
 #gazette img + img {
   margin-top: 2.5rem;
+}
+
+/* ---------- Page « Présentation » ----------
+   Sections de texte (tout ce qui n'est pas #gazette) :
+   titres, paragraphes, image, tableau. */
+
+main > section + section {
+  margin-top: 3rem;
+}
+
+/* Un titre qui suit du texte ou une image reprend de l'air au-dessus */
+main section > * + h1,
+main section > * + h2 {
+  margin-top: 2.8rem;
+}
+
+/* Paragraphes : colonne de journal, justifiée */
+main > section:not(#gazette) p {
+  max-width: 760px;
+  margin: 0 auto 1.2rem;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  text-align: justify;
+  hyphens: auto;
+}
+
+/* Image posée comme les gazettes */
+main > section:not(#gazette) img {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  margin: 2rem auto;
+  border: 1px solid var(--encre);
+  box-shadow: 4px 6px 0 rgba(58, 47, 47, 0.3);
+}
+
+/* Tableau : encadré de la Gazette (cadre d'encre, en-tête plein) */
+table {
+  width: 100%;
+  max-width: 760px;
+  margin: 2rem auto;
+  border-collapse: collapse;
+  border: 3px solid var(--encre);
+  box-shadow: 4px 6px 0 rgba(58, 47, 47, 0.3);
+}
+
+caption {
+  padding: 0 0 0.9rem;
+  font-family: "Ultra", "Rockwell Extra Bold", Georgia, serif;
+  font-size: 0.9rem;
+  letter-spacing: 0.08em;
+  line-height: 1.3;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+th {
+  padding: 0.7rem 1rem;
+  color: var(--papier);
+  font-family: "Libre Baskerville", Georgia, serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.14em;
+  text-align: left;
+  text-transform: uppercase;
+  background-color: var(--encre);
+  border: 2px solid var(--encre);
+}
+
+td {
+  padding: 0.8rem 1rem;
+  vertical-align: top;
+  line-height: 1.55;
+  border: 1px solid var(--encre);
+}
+
+td:first-child {
+  width: 32%;
+  font-family: "Libre Baskerville", Georgia, serif;
+  font-weight: 700;
+}
+
+/* La description commence par une majuscule, comme dans un journal */
+td + td::first-letter {
+  text-transform: uppercase;
+}
+
+tbody tr:nth-child(even) {
+  background-color: rgba(255, 255, 255, 0.28);
+}
+
+/* ---------- Pied de page : le pendant de l'en-tête ---------- */
+footer {
+  position: relative;
+  margin-top: 3rem;
+  padding: 1.3rem 0 0;
+  border-top: 5px solid var(--encre);
+  text-align: center;
+  font-family: "Libre Baskerville", Georgia, serif;
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+footer::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--encre);
 }
 
 /* ---------- Mobile ---------- */
@@ -228,13 +346,30 @@ h2 {
     box-shadow: none;
   }
 
+  /* menu en une colonne, boutons pleine largeur faciles à toucher */
   nav ul {
-    gap: 0.6rem;
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
   }
 
   nav a {
-    padding: 0.6rem 0.9rem;
-    font-size: 0.75rem;
+    min-height: 44px;
+    padding: 0.7rem 0.9rem;
+    font-size: 0.78rem;
+  }
+
+  main > section:not(#gazette) p {
+    font-size: 1rem;
+    text-align: left;
+  }
+
+  th,
+  td {
+    padding: 0.6rem 0.7rem;
+  }
+
+  td:first-child {
+    width: 38%;
   }
 
   #gazette p {
