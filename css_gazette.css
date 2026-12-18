@@ -81,44 +81,71 @@ header::after {
   text-shadow: 3px 3px 0 var(--papier-fonce), 4px 4px 0 var(--encre-douce);
 }
 
-/* ---------- Navigation ---------- */
+/* ---------- Navigation : de vrais boutons ---------- */
 nav ul {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   align-items: center;
-  gap: 0.4rem 1.2rem;
+  gap: 0.8rem 1rem;
   margin: 0;
   padding: 0;
   list-style: none;
-  font-family: "Libre Baskerville", Georgia, serif;
-  font-size: 0.8rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-/* petite étoile entre les liens, comme dans le bandeau de ton image */
-nav li + li::before {
-  content: "✱";
-  margin-right: 1.2rem;
-  font-size: 1.1rem;
 }
 
 nav a {
+  display: inline-block;
+  padding: 0.6rem 1.3rem;
   color: var(--encre);
+  font-family: "Libre Baskerville", Georgia, serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
   text-decoration: none;
-  padding-bottom: 2px;
-  border-bottom: 2px solid transparent;
+  /* cartouche d'imprimerie : double filet comme l'en-tête */
+  background-color: #f6efe2;
+  border: 4px double var(--encre);
+  /* ombre en deux temps, comme le titre "La Gazette" : ça relève le bouton */
+  box-shadow: 3px 3px 0 var(--papier-fonce), 5px 5px 0 var(--encre);
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease,
+    background-color 0.12s ease, color 0.12s ease;
 }
 
+/* Survol / clavier : le bouton se soulève et s'imprime en plein */
 nav a:hover,
 nav a:focus-visible {
-  border-bottom-color: var(--encre);
+  color: var(--papier);
+  background-color: var(--encre);
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 var(--papier-fonce), 7px 7px 0 var(--encre-douce);
+}
+
+/* Clic : le bouton s'enfonce dans la page */
+nav a:active {
+  transform: translate(5px, 5px);
+  box-shadow: 0 0 0 var(--encre);
+}
+
+/* Page en cours (si le lien porte aria-current="page" ou class="active") */
+nav a[aria-current="page"],
+nav a.active {
+  color: var(--papier);
+  background-color: var(--encre);
+  transform: translate(5px, 5px);
+  box-shadow: none;
 }
 
 a:focus-visible {
   outline: 3px solid var(--encre);
   outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  nav a {
+    transition: none;
+  }
 }
 
 /* ---------- Contenu ---------- */
@@ -201,8 +228,13 @@ h2 {
     box-shadow: none;
   }
 
-  nav li + li::before {
-    display: none;
+  nav ul {
+    gap: 0.6rem;
+  }
+
+  nav a {
+    padding: 0.6rem 0.9rem;
+    font-size: 0.75rem;
   }
 
   #gazette p {
